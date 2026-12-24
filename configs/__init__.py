@@ -6,3 +6,4 @@ from .base.legged_robot import *
 from. import tita
 from. import d1h
 from. import d1
+from . import titatit
