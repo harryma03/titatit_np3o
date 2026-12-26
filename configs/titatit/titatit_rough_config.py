@@ -49,8 +49,8 @@ class TitatitRoughCfg(LeggedRobotCfg):
 
     class control(LeggedRobotCfg.control):
         control_type = 'P'
-        stiffness = {'leg_1': 40.0, 'leg_2': 40.0, 'leg_3': 40.0, 'leg_4': 10.0}  # [N*m/rad]
-        damping = {'leg_1': 1.0, 'leg_2': 1.0, 'leg_3': 1.0, 'leg_4': 0.5}  # [N*m*s/rad]
+        stiffness = {'leg_1': 60.0, 'leg_2': 60.0, 'leg_3': 60.0, 'leg_4': 10.0}  # 原来是 40.0
+        damping = {'leg_1': 1.5, 'leg_2': 1.5, 'leg_3': 1.5, 'leg_4': 0.5}        # 原来是 1.0
         action_scale = 0.25
         decimation = 4
         hip_scale_reduction = 0.5
@@ -147,17 +147,17 @@ class TitatitRoughCfg(LeggedRobotCfg):
         randomize_restitution = False
         restitution_range = [0.0, 1.0]
         randomize_base_mass = True
-        added_mass_range = [-1, 2.0]
+        added_mass_range = [-1, 5.0]
         randomize_base_com = True
-        added_com_range = [-0.05, 0.05]
+        added_com_range = [-0.1, 0.1]
         push_robots = True
         push_interval_s = 15
         max_push_vel_xy = 1
         randomize_motor = True
         motor_strength_range = [0.9, 1.1]
         randomize_kpkd = True
-        kp_range = [0.9, 1.1]
-        kd_range = [0.9, 1.1]
+        kp_range = [0.8, 1.2]
+        kd_range = [0.8, 1.2]
         randomize_lag_timesteps = True
         lag_timesteps = 3
         disturbance = True
