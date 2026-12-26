@@ -49,11 +49,11 @@ class TitatitRoughCfg(LeggedRobotCfg):
 
     class control(LeggedRobotCfg.control):
         control_type = 'P'
-        stiffness = {'leg_1': 60.0, 'leg_2': 60.0, 'leg_3': 60.0, 'leg_4': 10.0}  # 原来是 40.0
-        damping = {'leg_1': 1.5, 'leg_2': 1.5, 'leg_3': 1.5, 'leg_4': 0.5}        # 原来是 1.0
+        stiffness = {'leg_1': 40.0, 'leg_2': 40.0, 'leg_3': 40.0, 'leg_4': 10.0}  # [N*m/rad]
+        damping = {'leg_1': 1.0, 'leg_2': 1.0, 'leg_3': 1.0, 'leg_4': 0.5}  # [N*m*s/rad]
         action_scale = 0.25
         decimation = 4
-        hip_scale_reduction = 0.5
+        hip_scale_reduction = 0.4
         use_filter = True
 
     class commands(LeggedRobotCfg.commands):
@@ -103,17 +103,17 @@ class TitatitRoughCfg(LeggedRobotCfg):
 
         class scales:
             tracking_lin_vel = 1.0
-            tracking_ang_vel = 0.5
+            tracking_ang_vel = 0.8
             lin_vel_z = -2.0
             ang_vel_xy = -0.05
-            orientation = -0.2
+            orientation = -0.3
             base_height = -10.0
             torques = 0.0
-            powers = -2e-05
+            powers = -3e-05
             dof_vel = -0.0
             dof_acc = -2.5e-07
-            action_rate = -0.01
-            action_smoothness = -0.002
+            action_rate = -0.015
+            action_smoothness = -0.003
             collision = -1
             dof_pos_limits = 0.0
             torque_limits = -0.0
@@ -122,11 +122,12 @@ class TitatitRoughCfg(LeggedRobotCfg):
             stumble = -0.05
             stand_still = -0.0
             feet_contact_forces = -0.0
-            foot_mirror = -0.05
+            foot_mirror = -0.02
             com_feet_contact = 0.5
             too_much_air = -2
             phase_contact = -1
             square_feet_contact_forces = -1e-05
+            hip_target_error = -0.5
 
     class costs(LeggedRobotCfg.costs):
         num_costs = 3
@@ -143,21 +144,21 @@ class TitatitRoughCfg(LeggedRobotCfg):
 
     class domain_rand(LeggedRobotCfg.domain_rand):
         randomize_friction = True
-        friction_range = [0.2, 1.25]
+        friction_range = [0.2, 1.4]
         randomize_restitution = False
         restitution_range = [0.0, 1.0]
         randomize_base_mass = True
-        added_mass_range = [-1, 5.0]
+        added_mass_range = [-1, 3.0]
         randomize_base_com = True
-        added_com_range = [-0.1, 0.1]
+        added_com_range = [-0.05, 0.05]
         push_robots = True
         push_interval_s = 15
         max_push_vel_xy = 1
         randomize_motor = True
         motor_strength_range = [0.9, 1.1]
         randomize_kpkd = True
-        kp_range = [0.8, 1.2]
-        kd_range = [0.8, 1.2]
+        kp_range = [0.9, 1.1]
+        kd_range = [0.9, 1.1]
         randomize_lag_timesteps = True
         lag_timesteps = 3
         disturbance = True
@@ -309,7 +310,7 @@ class TitatitRoughCfgPPO(LeggedRobotCfgPPO):
         policy_class_name = 'ActorCriticBarlowTwins'
         runner_class_name = 'OnConstraintPolicyRunner'
         algorithm_class_name = 'NP3O'
-        max_iterations = 10000
+        max_iterations = 15000
         num_steps_per_env = 24
         save_interval = 100
         resume = False

@@ -34,7 +34,8 @@ class TitatitControl:
             targets = self.lag_buffer[self.num_envs_indexes, self.randomized_lag]
 
         # Joint position PD; wheel position is intentionally absent from wheel PD.
-        position_error = targets + self.default_dof_pos - self.dof_pos
+        self.joint_pos_target = targets + self.default_dof_pos
+        position_error = self.joint_pos_target - self.dof_pos
         position_error[:, self.foot_joint_indices] = targets[:, self.foot_joint_indices]
         torques = self.kp_factor * self.p_gains * position_error - self.kd_factor * self.d_gains * self.dof_vel
         torques *= self.motor_strength
@@ -87,3 +88,16 @@ class TitatitRough(TitatitControl, D1Rough):
         errors = [(self.dof_pos[:, front] - self.dof_pos[:, rear]).square().sum(dim=1)
                   for front, rear in self.diagonal_joint_pairs]
         return 0.5 * (errors[0] + errors[1])
+
+    def _reward_hip_target_error(self):
+        hip_ids = self.hip_joint_indices
+
+        target = self.joint_pos_target[:, hip_ids]
+        actual = self.dof_pos[:, hip_ids]
+
+        error = torch.abs(target - actual)
+
+        # 允许约 11.5° 的正常承载误差
+        excess = torch.relu(error - 0.20)
+
+        return torch.mean(excess.square(), dim=1)
